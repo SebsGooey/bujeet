@@ -1,0 +1,303 @@
+/* Spending tab (tracking feature). Tokens only — see src/styles/global.css. */
+
+.tracking {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* --------------------------------------------------------------------------
+   Summary strip
+   -------------------------------------------------------------------------- */
+
+.tracking-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-3);
+}
+
+@media (max-width: 640px) {
+  .tracking-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.tracking-stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  align-items: flex-start;
+}
+
+.tracking-stat-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.tracking-stat-value {
+  font-family: var(--font-mono);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.tracking-stat--positive .tracking-stat-value {
+  color: var(--color-positive);
+}
+
+.tracking-stat--negative {
+  border-color: var(--color-negative);
+  outline: 1px solid var(--color-negative);
+}
+
+.tracking-stat--negative .tracking-stat-value {
+  color: var(--color-negative);
+}
+
+/* --------------------------------------------------------------------------
+   Shared bits
+   -------------------------------------------------------------------------- */
+
+.tracking-heading {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: var(--space-3);
+}
+
+.tracking-empty {
+  color: var(--color-text-muted);
+  padding: var(--space-2) 0;
+}
+
+.tracking-muted {
+  color: var(--color-text-muted);
+}
+
+.tracking-swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.tracking-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 1px var(--space-2);
+  border-radius: var(--radius-sm);
+}
+
+.tracking-badge--alarm {
+  background: var(--color-negative);
+  color: #fff;
+}
+
+.tracking-btn-sm {
+  padding: var(--space-1) var(--space-2);
+  font-size: 0.8rem;
+}
+
+/* --------------------------------------------------------------------------
+   Planned-vs-actual dashboard
+   -------------------------------------------------------------------------- */
+
+.tracking-dash {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.tracking-dash-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.tracking-dash-top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.tracking-dash-name {
+  font-weight: 600;
+}
+
+.tracking-dash-amounts {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.tracking-amount--over {
+  color: var(--color-negative);
+}
+
+.tracking-dash-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.tracking-bar {
+  flex: 1;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--color-surface-2);
+  overflow: hidden;
+}
+
+.tracking-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--color-accent);
+  transition: width 0.25s ease;
+}
+
+.tracking-bar-fill--over {
+  background: var(--color-negative);
+}
+
+.tracking-pct {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  min-width: 4ch;
+  text-align: right;
+}
+
+/* --------------------------------------------------------------------------
+   Add-expense form
+   -------------------------------------------------------------------------- */
+
+.tracking-form {
+  margin-bottom: var(--space-4);
+}
+
+.tracking-form-fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3);
+}
+
+.tracking-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.tracking-field--grow {
+  flex: 1 1 12rem;
+}
+
+.tracking-field--amount .input {
+  width: 7.5rem;
+}
+
+.tracking-field-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.tracking-form-hint {
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.tracking-form-error {
+  margin-top: var(--space-2);
+  color: var(--color-negative);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   Expense list
+   -------------------------------------------------------------------------- */
+
+.tracking-exp-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.tracking-exp-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--color-border);
+  flex-wrap: wrap;
+}
+
+.tracking-exp-date {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  min-width: 5ch;
+  white-space: nowrap;
+}
+
+.tracking-exp-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 600;
+  min-width: 8rem;
+}
+
+.tracking-exp-note {
+  flex: 1 1 10rem;
+  overflow-wrap: anywhere;
+}
+
+.tracking-exp-amount {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  white-space: nowrap;
+  margin-left: auto;
+}
+
+.tracking-exp-actions {
+  display: inline-flex;
+  gap: var(--space-2);
+}
+
+.tracking-exp-row--editing {
+  background: var(--color-surface-2);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2);
+}
+
+.tracking-exp-edit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.tracking-exp-edit-note {
+  flex: 1 1 10rem;
+}
+
+.tracking-exp-edit-amount {
+  width: 7rem;
+}

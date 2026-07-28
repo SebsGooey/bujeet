@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Bujeet app icon: accent tile with a rising bar chart. -->
+  <rect width="512" height="512" rx="92" fill="#2f6fed"/>
+  <g fill="#ffffff">
+    <rect x="128" y="256" width="72" height="112" rx="14"/>
+    <rect x="220" y="194" width="72" height="174" rx="14"/>
+    <rect x="312" y="132" width="72" height="236" rx="14"/>
+  </g>
+</svg>
